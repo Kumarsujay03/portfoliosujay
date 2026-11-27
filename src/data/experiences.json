@@ -22,7 +22,7 @@
     "endDate": "2024-10",
     "isCurrent": false,
     "isVolunteer": false,
-    "description": "Built a web app for research data workflows on React, FastAPI and MongoDB.",
+    "description": "Built FastAPI services that load CSV datasets into MongoDB and expose search, filter, sort and paginated endpoints, plus a React dashboard and an aggregation-pipeline viewer for the institute's researchers.",
     "technologies": [
       "React",
       "FastAPI",
@@ -137,6 +137,21 @@
     "technologies": [
       "Human Resources",
       "Communication"
+    ]
+  },
+  {
+    "id": 10,
+    "role": "Android Developer Intern",
+    "company": "Alit Media Pvt. Ltd.",
+    "startDate": "2022-11",
+    "endDate": "2023-01",
+    "isCurrent": false,
+    "isVolunteer": false,
+    "description": "Added live TV streaming to a client's Android app in Java and connected it to the backend through REST APIs.",
+    "technologies": [
+      "Java",
+      "Android Studio",
+      "REST APIs"
     ]
   }
 ]
