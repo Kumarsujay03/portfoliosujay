@@ -15,10 +15,11 @@ const socials = [
 ];
 
 const navLinks = [
-  { label: "about", href: "/about" },
-  { label: "work", href: "/work" },
-  { label: "projects", href: "/projects" },
-  { label: "writing", href: "/writing" },
+  { label: "experience", href: "/#experience" },
+  { label: "projects", href: "/#projects" },
+  { label: "research", href: "/#research" },
+  { label: "open source", href: "/#open-source" },
+  { label: "writing", href: "/#writing" },
   { label: "contact", href: "/contact" },
 ];
 
@@ -35,8 +36,7 @@ const Footer = ({ showSocialLinks }: FooterProps) => {
               <span className="font-mono text-sm font-medium text-foreground">Sujay Kumar</span>
             </div>
             <p className="mt-3 max-w-xs text-sm text-muted-foreground">
-              Machine learning researcher &amp; engineer. Building intelligent systems and
-              writing about the journey.
+              ML engineer in Bengaluru. LLM evaluation, tool use and Indic-language NLP.
             </p>
             <div className="mt-4 flex items-center gap-4">
               {socials.map((social) => (
@@ -71,7 +71,7 @@ const Footer = ({ showSocialLinks }: FooterProps) => {
 
         <div className="mt-10 flex flex-col gap-3 border-t border-border/60 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-mono text-xs text-muted-foreground/60">
-            © {currentYear} Sujay Kumar · Built with curiosity.
+            © {currentYear} Sujay Kumar
             <span className="ml-2 rounded-full border border-border px-2 py-0.5 text-muted-foreground/70">
               v2.0
             </span>

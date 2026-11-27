@@ -21,12 +21,8 @@ const Contact = ({ animateOnView = false }: ContactProps) => {
     <div>
       <SectionHeader index="06" title="contact" className="mb-8" />
 
-      <h2 className="max-w-2xl text-2xl md:text-3xl font-medium tracking-tight text-foreground">
-        Let's talk research, models, or a hard problem.
-      </h2>
-      <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
-        I'm open to research collaborations, applied-ML roles, and interesting
-        conversations. The fastest way to reach me is email.
+      <p className="max-w-xl text-[14px] leading-relaxed text-muted-foreground">
+        Open to research engineer and ML engineer roles. Email is the fastest way to reach me.
       </p>
 
       <div className="mt-8 flex flex-wrap items-center gap-3">

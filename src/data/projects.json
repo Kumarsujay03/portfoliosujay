@@ -1,81 +1,149 @@
 [
   {
-    "id": 1,
-    "title": "College Fest Website & Entry System",
-    "description": "Developed a dynamic college fest website with real-time event and sponsor updates using Firebase. Built a secure QR-based entry verification system to streamline event access and on-ground management.",
-    "tech": ["HTML", "CSS", "TypeScript", "Firebase", "QR Verification"],
-    "github": "https://github.com/Kumarsujay03/jnanagni23",
-    "live": "https://jnanagni2k23.vercel.app/",
-    "featured": true,
-    "isDemo": false,
-    "view": true,
-    "image": "jnanagni.png"
+    "id": "facelock",
+    "title": "facelock",
+    "group": "ml",
+    "stack": ["Python", "OpenCV", "ONNX", "PAM"],
+    "summary": "Face unlock for the GNOME login and lock screens. YuNet detection, two face-embedding models (SFace for a fast first check, AuraFace/ArcFace-ResNet100 to confirm) and a MiniFASNet anti-spoofing check against photos and screens, all on the CPU.",
+    "facts": ["2 embedding models + 1 anti-spoof model", "CPU only", "v1.4.0 · 3 releases"],
+    "links": [
+      { "label": "GitHub", "href": "https://github.com/Kumarsujay03/facelock" },
+      { "label": "Release v1.4.0", "href": "https://github.com/Kumarsujay03/facelock/releases/tag/v1.4.0" }
+    ]
   },
   {
-    "id": 2,
-    "title": "MindTrack – Productivity & Habit Tracking App",
-    "description": "Built a cross-platform productivity application (Web + Mobile) with secure authentication, habit tracking, streaks, and leaderboards. Implemented cross-device synchronization and privacy-focused server-side data handling.",
-    "tech": ["React", "TypeScript", "Tailwind CSS", "Firebase", "Turso (libSQL)"],
-    "github": "https://github.com/Kumarsujay03/MindtrackWeb",
-    "live": "https://mindtrack-web.vercel.app/",
-    "featured": true,
-    "isDemo": false,
-    "view": true,
-    "image": "mind_track.png"
+    "id": "tensortonic",
+    "title": "TensorTonic-Solutions",
+    "group": "ml",
+    "stack": ["Python", "NumPy"],
+    "summary": "Core ML and deep-learning algorithms implemented from scratch in NumPy.",
+    "facts": [],
+    "links": [{ "label": "GitHub", "href": "https://github.com/Kumarsujay03/TensorTonic-Solutions" }]
   },
   {
-    "id": 3,
-    "title": "TaskFlow",
-    "description": "A simple task and productivity manager focused on clean UI and smooth user experience.",
-    "tech": ["React", "JavaScript", "CSS"],
-    "github": "",
-    "live": "",
-    "featured": false,
-    "isDemo": true,
-    "view": false
+    "id": "india-precip-forecast",
+    "title": "india-precip-forecast",
+    "group": "ml",
+    "stack": ["ECMWF IFS open data", "JavaScript"],
+    "summary": "ECMWF IFS open-data precipitation forecast over India: map, time slider and point timeline.",
+    "facts": [],
+    "links": [
+      { "label": "GitHub", "href": "https://github.com/Kumarsujay03/india-precip-forecast" },
+      { "label": "Live demo", "href": "https://kumarsujay03.github.io/india-precip-forecast/" }
+    ]
   },
   {
-    "id": 4,
-    "title": "API Monitor",
-    "description": "A lightweight tool to monitor API response times and log basic performance metrics.",
-    "tech": ["Node.js", "Express", "MongoDB"],
-    "github": "",
-    "live": "",
-    "featured": false,
-    "isDemo": true,
-    "view": false
+    "id": "pod-intel",
+    "title": "pod-intel",
+    "group": "ml",
+    "stack": ["Python", "Gemini", "Ollama", "NVIDIA NIM"],
+    "summary": "Pipeline that pulls podcast transcripts, then classifies and analyses them with LLMs.",
+    "facts": [],
+    "links": [{ "label": "GitHub", "href": "https://github.com/Kumarsujay03/pod-intel" }]
   },
   {
-    "id": 5,
-    "title": "Expense Tracker",
-    "description": "Personal finance tracker to log expenses and visualize spending patterns.",
-    "tech": ["React", "Chart.js", "Firebase"],
-    "github": "",
-    "live": "",
-    "featured": false,
-    "isDemo": true,
-    "view": false
+    "id": "nexus",
+    "title": "Nexus",
+    "group": "ml",
+    "stack": ["Python", "ChromaDB"],
+    "summary": "Self-hosted assistant for WhatsApp, Telegram and Discord with semantic search over notes.",
+    "facts": ["3 chat platforms"],
+    "links": [{ "label": "GitHub", "href": "https://github.com/Kumarsujay03/Nexus" }]
   },
   {
-    "id": 6,
-    "title": "ML Practice Notebooks",
-    "description": "A collection of machine learning practice notebooks covering data preprocessing and basic models.",
-    "tech": ["Python", "Pandas", "NumPy", "Scikit-learn"],
-    "github": "",
-    "live": "",
-    "featured": false,
-    "isDemo": true,
-    "view": false
+    "id": "libfprint-tod-elan0c7f",
+    "title": "libfprint-tod-elan0c7f",
+    "group": "systems",
+    "stack": ["C", "libfprint TOD"],
+    "summary": "Linux fingerprint driver for the ELAN 04f3:0c7f sensor, which had no Linux support.",
+    "facts": ["v0.1.0 pre-release"],
+    "links": [
+      { "label": "GitHub", "href": "https://github.com/Kumarsujay03/libfprint-tod-elan0c7f" },
+      { "label": "Release v0.1.0", "href": "https://github.com/Kumarsujay03/libfprint-tod-elan0c7f/releases/tag/v0.1.0" }
+    ]
   },
   {
-    "id": 7,
-    "title": "Text Classification Demo",
-    "description": "A basic NLP project experimenting with text preprocessing and text classification techniques.",
-    "tech": ["Python", "Machine Learning", "NLP"],
-    "github": "",
-    "live": "",
-    "featured": false,
-    "isDemo": true,
-    "view": false
+    "id": "wharfdrop",
+    "title": "wharfdrop",
+    "group": "systems",
+    "stack": ["Go", "TLS 1.3"],
+    "summary": "LAN file sharing between your own devices: Bluetooth-style pairing, TLS 1.3, web UI and CLI.",
+    "facts": ["v0.7.0 · 3 releases"],
+    "links": [
+      { "label": "GitHub", "href": "https://github.com/Kumarsujay03/wharfdrop" },
+      { "label": "Release v0.7.0", "href": "https://github.com/Kumarsujay03/wharfdrop/releases/tag/v0.7.0" }
+    ]
+  },
+  {
+    "id": "guardpost",
+    "title": "guardpost",
+    "group": "systems",
+    "stack": ["Python"],
+    "summary": "Checks every git clone and npm/pip install for malware before it runs, plus weekly sweeps and boot audits.",
+    "facts": ["v1.0.0"],
+    "links": [
+      { "label": "GitHub", "href": "https://github.com/Kumarsujay03/guardpost" },
+      { "label": "Release v1.0.0", "href": "https://github.com/Kumarsujay03/guardpost/releases/tag/v1.0.0" }
+    ]
+  },
+  {
+    "id": "pairdesk",
+    "title": "pairdesk",
+    "group": "systems",
+    "stack": ["Go", "WebRTC", "Supabase"],
+    "summary": "Terminal messenger with consent-gated remote access, end-to-end encrypted, peer to peer.",
+    "facts": ["v0.1.17 · 2 releases"],
+    "links": [
+      { "label": "GitHub", "href": "https://github.com/Kumarsujay03/pairdesk" },
+      { "label": "Release v0.1.17", "href": "https://github.com/Kumarsujay03/pairdesk/releases/tag/v0.1.17" }
+    ]
+  },
+  {
+    "id": "clipvault",
+    "title": "clipvault",
+    "group": "systems",
+    "stack": ["Rust", "Tauri"],
+    "summary": "Clipboard history for GNOME on Wayland.",
+    "facts": ["~5 MB RAM idle", "v0.2.1"],
+    "links": [
+      { "label": "GitHub", "href": "https://github.com/Kumarsujay03/clipvault" },
+      { "label": "Release v0.2.1", "href": "https://github.com/Kumarsujay03/clipvault/releases/tag/v0.2.1" }
+    ]
+  },
+  {
+    "id": "gh-compact",
+    "title": "gh-compact",
+    "group": "systems",
+    "stack": ["Go", "gh CLI"],
+    "summary": "gh extension that folds noisy GitHub releases and diagnoses failing CI.",
+    "facts": ["v0.2.1 · 4 releases"],
+    "links": [
+      { "label": "GitHub", "href": "https://github.com/Kumarsujay03/gh-compact" },
+      { "label": "Release v0.2.1", "href": "https://github.com/Kumarsujay03/gh-compact/releases/tag/v0.2.1" }
+    ]
+  },
+  {
+    "id": "mindtrack",
+    "title": "MindTrack",
+    "group": "web",
+    "stack": ["React", "TypeScript", "Firebase", "Turso"],
+    "summary": "Habit and productivity tracker (web + mobile) with streaks, leaderboards and cross-device sync.",
+    "facts": [],
+    "links": [
+      { "label": "GitHub", "href": "https://github.com/Kumarsujay03/MindtrackWeb" },
+      { "label": "Live demo", "href": "https://mindtrack-web.vercel.app/" }
+    ]
+  },
+  {
+    "id": "jnanagni",
+    "title": "Jnanagni fest site",
+    "group": "web",
+    "stack": ["TypeScript", "Firebase"],
+    "summary": "College fest website with live event and sponsor updates, plus QR-based entry verification.",
+    "facts": [],
+    "links": [
+      { "label": "GitHub", "href": "https://github.com/Kumarsujay03/jnanagni23" },
+      { "label": "Live demo", "href": "https://jnanagni2k23.vercel.app/" }
+    ]
   }
 ]

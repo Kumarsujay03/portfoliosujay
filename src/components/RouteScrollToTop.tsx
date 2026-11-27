@@ -7,9 +7,12 @@ type LenisLike = {
 };
 
 const RouteScrollToTop = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    // Anchor links (/#research) are scrolled by the target page itself.
+    if (hash) return;
+
     // Lenis drives window scroll from its own loop, so a bare window.scrollTo
     // gets overwritten on the next frame. Drive Lenis directly when present.
     const reset = () => {
@@ -30,7 +33,7 @@ const RouteScrollToTop = () => {
     });
 
     return () => cancelAnimationFrame(frame);
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return null;
 };

@@ -1,18 +1,18 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Download, ArrowUpRight } from "lucide-react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import ThemeToggle from "./ThemeToggle";
 import Logo from "./Logo";
 import { prefetchRoute } from "@/lib/routePrefetch";
 
+// Home-page sections, in page order.
 const navItems = [
-  { label: "about", href: "/about" },
-  { label: "skills", href: "/skills" },
-  { label: "work", href: "/work" },
-  { label: "projects", href: "/projects" },
-  { label: "certs", href: "/certs" },
-  { label: "writing", href: "/writing" },
+  { label: "experience", href: "/#experience" },
+  { label: "projects", href: "/#projects" },
+  { label: "research", href: "/#research" },
+  { label: "oss", href: "/#open-source" },
+  { label: "writing", href: "/#writing" },
 ];
 
 const Header = () => {
@@ -20,12 +20,6 @@ const Header = () => {
   const location = useLocation();
 
   const handleNavClick = () => setIsMenuOpen(false);
-
-  const linkClass = ({ isActive }: { isActive: boolean }) =>
-    [
-      "font-mono text-[13px] tracking-tight transition-colors relative py-1",
-      isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground",
-    ].join(" ");
 
   return (
     <>
@@ -52,27 +46,14 @@ const Header = () => {
 
           <nav className="hidden md:flex items-center gap-6">
             {navItems.map((item) => (
-              <NavLink
+              <Link
                 key={item.label}
                 to={item.href}
-                end
                 onClick={handleNavClick}
-                onMouseEnter={() => prefetchRoute(item.href)}
-                onFocus={() => prefetchRoute(item.href)}
-                className={linkClass}
+                className="font-mono text-[13px] tracking-tight text-muted-foreground transition-colors hover:text-accent py-1"
               >
-                {({ isActive }) => (
-                  <span className="relative">
-                    {item.label}
-                    {isActive && (
-                      <motion.span
-                        layoutId="nav-underline"
-                        className="absolute -bottom-1 left-0 right-0 h-px bg-foreground"
-                      />
-                    )}
-                  </span>
-                )}
-              </NavLink>
+                {item.label}
+              </Link>
             ))}
           </nav>
 
@@ -146,20 +127,14 @@ const Header = () => {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: index * 0.04 + 0.05 }}
                   >
-                    <NavLink
+                    <Link
                       to={item.href}
-                      end
                       onClick={handleNavClick}
-                      className={({ isActive }) =>
-                        [
-                          "font-mono text-sm py-3 flex items-center justify-between border-b border-border/40 transition-colors",
-                          isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground",
-                        ].join(" ")
-                      }
+                      className="font-mono text-sm py-3 flex items-center justify-between border-b border-border/40 text-muted-foreground transition-colors hover:text-foreground"
                     >
                       {item.label}
                       <ArrowUpRight className="w-4 h-4 opacity-40" />
-                    </NavLink>
+                    </Link>
                   </motion.div>
                 ))}
 

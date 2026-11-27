@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://kumarsujay.dev/sitemap.xml
+Sitemap: https://portfoliosujay.vercel.app/sitemap.xml

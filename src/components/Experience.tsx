@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { prefetchRoute } from "@/lib/routePrefetch";
 import RevealOnView from "@/components/RevealOnView";
 import SectionHeader from "@/components/SectionHeader";
+import ProofLinks, { type ProofLink } from "@/components/ProofLinks";
 import experiencesData from "../data/experiences.json";
 
 type ExperienceProps = {
@@ -12,6 +13,8 @@ type ExperienceProps = {
   limit?: number;
   showViewAll?: boolean;
   animateOnView?: boolean;
+  /** Home page: roles and internships only; volunteering stays on /work. */
+  hideVolunteer?: boolean;
 };
 
 type ExperienceItem = {
@@ -24,6 +27,7 @@ type ExperienceItem = {
   isVolunteer: boolean;
   description: string;
   technologies: string[];
+  links?: ProofLink[];
 };
 
 const parseYearMonth = (value: string) => {
@@ -104,19 +108,21 @@ const TimelineItem = ({ exp }: { exp: ExperienceItem }) => {
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
           {exp.description}
         </p>
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {exp.technologies.map((tech) => (
-            <span key={tech} className="text-xs text-muted-foreground/70">
-              {tech}
-            </span>
-          ))}
-        </div>
+        <p className="mt-2 font-mono text-[11px] text-muted-foreground/70">
+          {exp.technologies.join(" · ")}
+        </p>
+        <ProofLinks links={exp.links} className="mt-3" />
       </motion.div>
     </div>
   );
 };
 
-const Experience = ({ limit, showViewAll, animateOnView = false }: ExperienceProps) => {
+const Experience = ({
+  limit,
+  showViewAll,
+  animateOnView = false,
+  hideVolunteer = false,
+}: ExperienceProps) => {
   const railRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -131,14 +137,16 @@ const Experience = ({ limit, showViewAll, animateOnView = false }: ExperiencePro
   const railHeight = useTransform(smoothProgress, [0, 1], ["0%", "100%"]);
 
   const experiences = useMemo(() => {
-    const items = (experiencesData as unknown as ExperienceItem[]) ?? [];
+    const items = ((experiencesData as unknown as ExperienceItem[]) ?? []).filter(
+      (e) => !hideVolunteer || !e.isVolunteer,
+    );
     return [...items].sort((a, b) => {
       const aStart = parseYearMonth(a.startDate)?.getTime() ?? 0;
       const bStart = parseYearMonth(b.startDate)?.getTime() ?? 0;
       if (aStart !== bStart) return bStart - aStart;
       return (b.id ?? 0) - (a.id ?? 0);
     });
-  }, []);
+  }, [hideVolunteer]);
 
   const displayed = useMemo(() => {
     if (!limit || limit <= 0) return experiences;
@@ -147,11 +155,7 @@ const Experience = ({ limit, showViewAll, animateOnView = false }: ExperiencePro
 
   const content = (
     <div>
-      <SectionHeader index="03" title="experience" className="mb-8" />
-
-      <h2 className="max-w-2xl text-xl md:text-2xl font-medium tracking-tight text-foreground">
-        Where I've built, researched, and contributed.
-      </h2>
+      <SectionHeader index="01" title="experience" className="mb-8" />
 
       <div ref={railRef} className="mt-10 relative">
         <div className="absolute left-[7px] top-2 bottom-2 w-px bg-border/50" aria-hidden />
@@ -168,7 +172,7 @@ const Experience = ({ limit, showViewAll, animateOnView = false }: ExperiencePro
         </div>
       </div>
 
-      {showViewAll && displayed.length < experiences.length && (
+      {showViewAll && (displayed.length < experiences.length || hideVolunteer) && (
         <div className="mt-10 pl-10">
           <Link
             to="/work"
@@ -176,7 +180,7 @@ const Experience = ({ limit, showViewAll, animateOnView = false }: ExperiencePro
             onFocus={() => prefetchRoute("/work")}
             className="hover-lift-sm group inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm text-foreground hover:border-foreground/40"
           >
-            full history
+            full history, including volunteering
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </div>
@@ -187,7 +191,7 @@ const Experience = ({ limit, showViewAll, animateOnView = false }: ExperiencePro
   return (
     <section id="experience" className="py-16 md:py-20 relative scroll-offset">
       <div className="container-page">
-        {animateOnView ? <RevealOnView>{content}</RevealOnView> : content}
+        {animateOnView ? <RevealOnView amount={0.05}>{content}</RevealOnView> : content}
       </div>
     </section>
   );

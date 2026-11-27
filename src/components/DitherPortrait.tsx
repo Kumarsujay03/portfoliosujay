@@ -12,7 +12,7 @@ const DitherPortrait = ({
   src = "/sujay.png",
   alt = "Sujay Kumar",
   initials = "SK",
-  label = "/ researcher",
+  label = "/ ml engineer",
   className,
 }: DitherPortraitProps) => {
   const [failed, setFailed] = useState(false);

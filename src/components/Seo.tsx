@@ -32,7 +32,7 @@ const getImageMimeType = (url: string): string | undefined => {
 
 const Seo = ({
   title,
-  description = "Sujay Kumar - machine learning researcher and engineer. Research interests, selected work, writing, and contact.",
+  description = "Sujay Kumar, ML engineer in Bengaluru. LLM evaluation, tool use and Indic-language NLP. Projects, research in progress and writing, each linked to source.",
   imagePath = "/og-image.png",
   noIndex = false,
   type = "website",
@@ -45,7 +45,7 @@ const Seo = ({
   const metaDescription = description.replace(/\s+/g, " ").trim();
 
   const baseTitle = "Sujay Kumar";
-  const defaultTitle = `${baseTitle} - Machine Learning Researcher`;
+  const defaultTitle = `${baseTitle} - Machine Learning Engineer`;
   const fullTitle = pathname === "/" ? defaultTitle : title ? `${title} | ${baseTitle}` : defaultTitle;
 
   const normalizedPath = pathname === "/" ? "" : pathname;

@@ -2,7 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Monochrome design system. --accent is reserved for status indicators only. */
+/* Monochrome base with a single cyan HUD accent (--accent): hairlines, corner
+   brackets, section indices, proof links and status dots. */
 
 @layer base {
   :root {
@@ -24,7 +25,7 @@
     --muted: 0 0% 10%;
     --muted-foreground: 0 0% 55%;
 
-    --accent: 152 45% 55%;
+    --accent: 188 86% 56%;
     --accent-foreground: 0 0% 6%;
 
     --destructive: 0 60% 55%;
@@ -56,7 +57,7 @@
     --muted: 0 0% 96%;
     --muted-foreground: 0 0% 40%;
 
-    --accent: 152 40% 40%;
+    --accent: 192 85% 32%;
     --accent-foreground: 0 0% 98%;
 
     --destructive: 0 65% 48%;
@@ -148,6 +149,57 @@
     @apply border-foreground/40 text-foreground;
     transform: translateY(-2px);
     box-shadow: 0 6px 14px -8px hsl(0 0% 0% / 0.75);
+  }
+
+  /* HUD frame: hairline border with cyan corner brackets. */
+  .hud-frame {
+    @apply relative border border-border/70 bg-card/40;
+  }
+
+  .hud-frame::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    pointer-events: none;
+    --c: hsl(var(--accent) / 0.85);
+    --l: 10px;
+    background:
+      linear-gradient(var(--c), var(--c)) top left / var(--l) 1px no-repeat,
+      linear-gradient(var(--c), var(--c)) top left / 1px var(--l) no-repeat,
+      linear-gradient(var(--c), var(--c)) top right / var(--l) 1px no-repeat,
+      linear-gradient(var(--c), var(--c)) top right / 1px var(--l) no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom left / var(--l) 1px no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom left / 1px var(--l) no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom right / var(--l) 1px no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom right / 1px var(--l) no-repeat;
+  }
+
+  .hud-frame:hover {
+    @apply border-accent/40;
+  }
+
+  /* Proof link: bracketed mono label, e.g. [GitHub ↗]. */
+  .proof-link {
+    @apply inline-flex items-center font-mono text-xs text-accent/90 transition-colors hover:text-foreground;
+  }
+
+  .proof-link::before {
+    content: "[";
+    @apply mr-0.5 text-muted-foreground/60;
+  }
+
+  .proof-link::after {
+    content: "]";
+    @apply ml-0.5 text-muted-foreground/60;
+  }
+
+  .fact {
+    @apply inline-flex items-center gap-1.5 font-mono text-[11px] text-foreground/80;
+  }
+
+  .fact::before {
+    content: "";
+    @apply inline-block h-1 w-1 bg-accent;
   }
 
   .surface {

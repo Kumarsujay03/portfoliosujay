@@ -7,8 +7,12 @@
     "endDate": "2025-06",
     "isCurrent": false,
     "isVolunteer": false,
-    "description": "Developed a responsive web application using React and Firebase. Optimized Firestore data handling and implemented Firebase Authentication for secure admin access.",
-    "technologies": ["React", "Firebase", "Firestore"]
+    "description": "Built the foundation's website in React and Firebase, with Firestore-backed content and Firebase Authentication for admin access.",
+    "technologies": [
+      "React",
+      "Firebase",
+      "Firestore"
+    ]
   },
   {
     "id": 2,
@@ -18,8 +22,13 @@
     "endDate": "2024-10",
     "isCurrent": false,
     "isVolunteer": false,
-    "description": "Built a MongoDB-based web application using React and FastAPI, improving data processing efficiency and UI responsiveness for research workflows.",
-    "technologies": ["React", "FastAPI", "MongoDB", "Python"]
+    "description": "Built a web app for research data workflows on React, FastAPI and MongoDB.",
+    "technologies": [
+      "React",
+      "FastAPI",
+      "MongoDB",
+      "Python"
+    ]
   },
   {
     "id": 3,
@@ -29,8 +38,11 @@
     "endDate": "2024-12",
     "isCurrent": false,
     "isVolunteer": true,
-    "description": "Contributing to open-source projects through feature development, collaboration, and code reviews.",
-    "technologies": ["Open Source", "Git"]
+    "description": "Open-source contributions during GirlScript Summer of Code 2024.",
+    "technologies": [
+      "Open Source",
+      "Git"
+    ]
   },
   {
     "id": 4,
@@ -40,8 +52,22 @@
     "endDate": "2023-11",
     "isCurrent": false,
     "isVolunteer": false,
-    "description": "Led the redesign of the Jnanagni Fest website using TypeScript and Firebase, delivering a dynamic platform with real-time event data and secure authentication.",
-    "technologies": ["TypeScript", "React", "Firebase"]
+    "description": "Led the rebuild of the Jnanagni fest website in TypeScript and Firebase: live event and sponsor data, admin sign-in, and QR-based entry verification.",
+    "technologies": [
+      "TypeScript",
+      "React",
+      "Firebase"
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/Kumarsujay03/jnanagni23"
+      },
+      {
+        "label": "Live site",
+        "href": "https://jnanagni2k23.vercel.app/"
+      }
+    ]
   },
   {
     "id": 5,
@@ -52,7 +78,10 @@
     "isCurrent": false,
     "isVolunteer": true,
     "description": "Participated in developer community initiatives, peer learning sessions, and technical events.",
-    "technologies": ["Community", "Peer Learning"]
+    "technologies": [
+      "Community",
+      "Peer Learning"
+    ]
   },
   {
     "id": 6,
@@ -63,7 +92,10 @@
     "isCurrent": false,
     "isVolunteer": true,
     "description": "Led planning and execution of technical and cultural events, coordinating teams and managing logistics.",
-    "technologies": ["Leadership", "Event Management"]
+    "technologies": [
+      "Leadership",
+      "Event Management"
+    ]
   },
   {
     "id": 7,
@@ -74,7 +106,10 @@
     "isCurrent": false,
     "isVolunteer": true,
     "description": "Worked on student outreach and promotion of learning programs.",
-    "technologies": ["Communication", "Outreach"]
+    "technologies": [
+      "Communication",
+      "Outreach"
+    ]
   },
   {
     "id": 8,
@@ -85,7 +120,10 @@
     "isCurrent": false,
     "isVolunteer": true,
     "description": "Coordinated club activities and supported member engagement.",
-    "technologies": ["Coordination", "Teamwork"]
+    "technologies": [
+      "Coordination",
+      "Teamwork"
+    ]
   },
   {
     "id": 9,
@@ -96,6 +134,9 @@
     "isCurrent": false,
     "isVolunteer": true,
     "description": "Supported volunteer coordination, internal communication, and team management activities.",
-    "technologies": ["Human Resources", "Communication"]
+    "technologies": [
+      "Human Resources",
+      "Communication"
+    ]
   }
 ]

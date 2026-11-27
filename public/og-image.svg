@@ -59,16 +59,16 @@
   </text>
 
   <text x="600" y="392" text-anchor="middle" fill="#b5b5b5" font-size="30" font-family="monospace, 'JetBrains Mono', ui-monospace, Menlo">
-    Machine Learning Researcher
+    Machine Learning Engineer
   </text>
 
   <text x="600" y="440" text-anchor="middle" fill="#7d7d7d" font-size="21" font-family="monospace, 'JetBrains Mono', ui-monospace, Menlo">
-    Deep Learning · NLP · Research · Writing
+    LLM evaluation · tool use · Indic NLP
   </text>
 
   <!-- url pill, centred -->
-  <rect x="466" y="474" width="268" height="48" rx="24" fill="#f5f5f5" />
+  <rect x="405" y="474" width="390" height="48" rx="24" fill="#f5f5f5" />
   <text x="600" y="506" text-anchor="middle" fill="#0a0a0a" font-size="23" font-weight="600" font-family="monospace, 'JetBrains Mono', ui-monospace, Menlo">
-    kumarsujay.dev
+    portfoliosujay.vercel.app
   </text>
 </svg>

@@ -52,7 +52,7 @@ const Blog = (_props: BlogProps) => {
     <section id="blog" className="py-8">
       <div className="container-page">
         <div className="mb-10">
-          <SectionHeader index="07" title="writing" className="mb-6" />
+          <SectionHeader index="05" title="writing" className="mb-6" />
           <h1 className="text-3xl md:text-4xl font-medium tracking-tight text-foreground">
             Notes on ML, research, and building.
           </h1>
