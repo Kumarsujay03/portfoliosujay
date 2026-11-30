@@ -40,13 +40,13 @@ const GROUPS: { key: Project["group"]; title: string }[] = [
 const ProjectCard = ({ project }: { project: Project }) => (
   <article className="hud-frame group flex flex-col p-5">
     {project.image && (
-      <div className="-mx-1 -mt-1 mb-4 overflow-hidden rounded-lg border border-border/60">
+      <div className="-mx-1 -mt-1 mb-4 aspect-[1200/627] overflow-hidden rounded-lg border border-border/60 bg-muted/30">
         <SmartImage
           src={imgSrc(project.image)!}
           webpSrc={imgSrc(project.image, true)}
-          alt={`${project.title} screenshot`}
-          className="w-full"
-          imgClassName="block h-auto w-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0"
+          alt={`${project.title} cover`}
+          className="block h-full w-full"
+          imgClassName="block h-full w-full object-cover object-top grayscale transition-all duration-500 group-hover:grayscale-0"
         />
       </div>
     )}

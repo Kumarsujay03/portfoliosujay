@@ -37,6 +37,7 @@ export const resolveSiteUrl = (env = process.env) => {
     env.VITE_SITE_URL,
     env.SITE_URL,
     env.PUBLIC_SITE_URL,
+    "https://kumarsujay.com",
     env.VERCEL_URL ? `https://${env.VERCEL_URL}` : null,
   ];
 

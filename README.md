@@ -5,7 +5,7 @@
 Machine learning researcher & engineer. A minimal, monochrome portfolio built to
 present research interests, selected work, and writing.
 
-- Portfolio: https://portfoliosujay.vercel.app
+- Portfolio: https://kumarsujay.com
 - GitHub: https://github.com/Kumarsujay03
 - Email: contact@kumarsujay.com
 
@@ -44,7 +44,7 @@ npm install && npm run dev
 Add these in your deployment platform (and optionally in a local `.env`). See
 `.env.example` for the full list.
 
-- `VITE_SITE_URL=https://portfoliosujay.vercel.app` — canonical URLs and sitemap.
+- `VITE_SITE_URL=https://kumarsujay.com` — canonical URLs and sitemap.
 - Visit counter (optional — the counter shows `--` without them):
   - `COUNTERAPI_WORKSPACE` — your CounterAPI workspace slug.
   - `COUNTERAPI_TOKEN` — CounterAPI token (server-only, never exposed to the browser).
@@ -65,7 +65,7 @@ Add these in your deployment platform (and optionally in a local `.env`). See
 from your other website with the bearer token:
 
 ```sh
-curl -X POST https://portfoliosujay.vercel.app/api/blog \
+curl -X POST https://kumarsujay.com/api/blog \
   -H "Authorization: Bearer $BLOG_API_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{

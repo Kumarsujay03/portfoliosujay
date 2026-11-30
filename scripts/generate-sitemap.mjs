@@ -63,7 +63,8 @@ const resolveSiteUrl = (fileEnv) => {
       process.env.PUBLIC_SITE_URL ||
       fileEnv.VITE_SITE_URL ||
       fileEnv.SITE_URL ||
-      fileEnv.PUBLIC_SITE_URL,
+      fileEnv.PUBLIC_SITE_URL ||
+      "https://kumarsujay.com",
   );
   if (explicit) return explicit;
 

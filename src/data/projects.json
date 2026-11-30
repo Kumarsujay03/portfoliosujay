@@ -24,7 +24,8 @@
         "label": "Release v1.4.0",
         "href": "https://github.com/Kumarsujay03/facelock/releases/tag/v1.4.0"
       }
-    ]
+    ],
+    "image": "facelock.png"
   },
   {
     "id": "tensortonic",
@@ -41,7 +42,8 @@
         "label": "GitHub",
         "href": "https://github.com/Kumarsujay03/TensorTonic-Solutions"
       }
-    ]
+    ],
+    "image": "tensortonic.png"
   },
   {
     "id": "india-precip-forecast",
@@ -62,7 +64,8 @@
         "label": "Live demo",
         "href": "https://kumarsujay03.github.io/india-precip-forecast/"
       }
-    ]
+    ],
+    "image": "india-precip-forecast.png"
   },
   {
     "id": "pod-intel",
@@ -81,7 +84,8 @@
         "label": "GitHub",
         "href": "https://github.com/Kumarsujay03/pod-intel"
       }
-    ]
+    ],
+    "image": "pod-intel.png"
   },
   {
     "id": "nexus",
@@ -100,7 +104,8 @@
         "label": "GitHub",
         "href": "https://github.com/Kumarsujay03/Nexus"
       }
-    ]
+    ],
+    "image": "nexus.png"
   },
   {
     "id": "libfprint-tod-elan0c7f",
@@ -123,7 +128,8 @@
         "label": "Release v0.1.0",
         "href": "https://github.com/Kumarsujay03/libfprint-tod-elan0c7f/releases/tag/v0.1.0"
       }
-    ]
+    ],
+    "image": "libfprint-tod-elan0c7f.png"
   },
   {
     "id": "wharfdrop",
@@ -146,7 +152,8 @@
         "label": "Release v0.7.0",
         "href": "https://github.com/Kumarsujay03/wharfdrop/releases/tag/v0.7.0"
       }
-    ]
+    ],
+    "image": "wharfdrop.png"
   },
   {
     "id": "guardpost",
@@ -168,7 +175,8 @@
         "label": "Release v1.0.0",
         "href": "https://github.com/Kumarsujay03/guardpost/releases/tag/v1.0.0"
       }
-    ]
+    ],
+    "image": "guardpost.png"
   },
   {
     "id": "pairdesk",
@@ -192,7 +200,8 @@
         "label": "Release v0.1.17",
         "href": "https://github.com/Kumarsujay03/pairdesk/releases/tag/v0.1.17"
       }
-    ]
+    ],
+    "image": "pairdesk.png"
   },
   {
     "id": "clipvault",
@@ -216,7 +225,8 @@
         "label": "Release v0.2.1",
         "href": "https://github.com/Kumarsujay03/clipvault/releases/tag/v0.2.1"
       }
-    ]
+    ],
+    "image": "clipvault.png"
   },
   {
     "id": "gh-compact",
@@ -239,7 +249,8 @@
         "label": "Release v0.2.1",
         "href": "https://github.com/Kumarsujay03/gh-compact/releases/tag/v0.2.1"
       }
-    ]
+    ],
+    "image": "gh-compact.png"
   },
   {
     "id": "mindtrack",
