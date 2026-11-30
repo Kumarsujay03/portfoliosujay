@@ -102,7 +102,7 @@ export const buildHeadTags = (meta, env = process.env) => {
   const fullTitle =
     meta.type === "article" && meta.title
       ? `${meta.title} | ${BASE_TITLE}`
-      : meta.title || `${BASE_TITLE} | Machine Learning Engineer, Bengaluru`;
+      : meta.title || `${BASE_TITLE} | Machine Learning Engineer Portfolio, Bengaluru`;
 
   // Meta descriptions must be single-line; collapse newlines/whitespace.
   const description = (meta.description || `${BASE_TITLE} — ML engineer in Bengaluru: LLM evaluation, tool use and Indic-language NLP.`)

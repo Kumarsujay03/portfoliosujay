@@ -9,7 +9,7 @@
 
 export const SITE_URL = "https://kumarsujay.com";
 export const SITE_NAME = "Sujay Kumar";
-export const DEFAULT_TITLE = "Sujay Kumar | Machine Learning Engineer, Bengaluru";
+export const DEFAULT_TITLE = "Sujay Kumar | Machine Learning Engineer Portfolio, Bengaluru";
 export const DEFAULT_DESCRIPTION =
   "Sujay Kumar is a machine learning engineer in Bengaluru working on LLM evaluation, tool use and Indic-language NLP. Portfolio of projects, research, experience, certifications and writing.";
 export const OG_IMAGE = "/og-image.jpg";

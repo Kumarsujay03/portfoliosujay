@@ -1,6 +1,17 @@
 {
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfoliosujay.vercel.app"
+        }
+      ],
+      "destination": "https://kumarsujay.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/blog",
       "destination": "/writing",
       "permanent": true
