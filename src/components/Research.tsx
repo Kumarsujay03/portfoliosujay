@@ -31,10 +31,10 @@ const RESEARCH: ResearchItem[] = [
   },
 ];
 
-const Research = ({ animateOnView = false }: { animateOnView?: boolean }) => {
+const Research = ({ animateOnView = false, isPage = false }: { animateOnView?: boolean; isPage?: boolean }) => {
   const content = (
     <div>
-      <SectionHeader index="03" title="research" className="mb-8" />
+      <SectionHeader index="06" title="research" className="mb-8" />
 
       <div className="space-y-4">
         {RESEARCH.map((item) => (
@@ -62,6 +62,9 @@ const Research = ({ animateOnView = false }: { animateOnView?: boolean }) => {
           </article>
         ))}
       </div>
+      {!isPage && (
+        <ProofLinks className="mt-6" links={[{ label: "research page →", href: "/research" }]} />
+      )}
     </div>
   );
 

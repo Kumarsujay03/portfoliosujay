@@ -4,6 +4,14 @@ import projectsData from "../data/projects.json";
 import RevealOnView from "@/components/RevealOnView";
 import SectionHeader from "@/components/SectionHeader";
 import ProofLinks, { type ProofLink } from "@/components/ProofLinks";
+import SmartImage from "@/components/SmartImage";
+
+const imgSrc = (file?: string, webp = false) => {
+  if (!file) return null;
+  const name = webp ? file.replace(/\.(png|jpe?g)$/i, ".webp") : file;
+  if (webp && name === file) return null;
+  return new URL(`../assets/project_img/${name}`, import.meta.url).href;
+};
 import { prefetchRoute } from "@/lib/routePrefetch";
 
 type ProjectsProps = {
@@ -20,6 +28,7 @@ type Project = {
   summary: string;
   facts: string[];
   links: ProofLink[];
+  image?: string;
 };
 
 const GROUPS: { key: Project["group"]; title: string }[] = [
@@ -29,7 +38,18 @@ const GROUPS: { key: Project["group"]; title: string }[] = [
 ];
 
 const ProjectCard = ({ project }: { project: Project }) => (
-  <article className="hud-frame flex flex-col p-5">
+  <article className="hud-frame group flex flex-col p-5">
+    {project.image && (
+      <div className="-mx-1 -mt-1 mb-4 overflow-hidden rounded-lg border border-border/60">
+        <SmartImage
+          src={imgSrc(project.image)!}
+          webpSrc={imgSrc(project.image, true)}
+          alt={`${project.title} screenshot`}
+          className="w-full"
+          imgClassName="block h-auto w-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0"
+        />
+      </div>
+    )}
     <h4 className="font-mono text-[15px] font-medium text-foreground">
       <a
         href={project.links[0]?.href}
@@ -66,7 +86,7 @@ const Projects = ({ hideLabel, animateOnView = false }: ProjectsProps) => {
 
   const content = (
     <div>
-      <SectionHeader index="02" title="projects" className="mb-8" />
+      <SectionHeader index="05" title="projects" className="mb-8" />
 
       <p className="max-w-2xl text-[14px] leading-relaxed text-muted-foreground">
         Each project links to its source; versions are the latest tagged release.
@@ -80,7 +100,7 @@ const Projects = ({ hideLabel, animateOnView = false }: ProjectsProps) => {
             <p className="mono-label mb-4">
               {group.title} <span className="text-muted-foreground/50">/ {items.length}</span>
             </p>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {items.map((project) => (
                 <ProjectCard key={project.id} project={project} />
               ))}
@@ -94,7 +114,7 @@ const Projects = ({ hideLabel, animateOnView = false }: ProjectsProps) => {
           <Link
             to="/projects"
             onMouseEnter={() => prefetchRoute("/projects")}
-            className="hover-lift-sm group inline-flex items-center gap-2 border border-border px-4 py-2 font-mono text-xs text-foreground hover:border-accent/50"
+            className="hover-lift-sm group inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 font-mono text-xs text-foreground hover:border-foreground/40"
           >
             all projects, including earlier web work
             <ArrowUpRight className="h-3.5 w-3.5" />

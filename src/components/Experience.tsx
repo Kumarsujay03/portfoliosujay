@@ -13,7 +13,7 @@ type ExperienceProps = {
   limit?: number;
   showViewAll?: boolean;
   animateOnView?: boolean;
-  /** Home page: roles and internships only; volunteering stays on /work. */
+  /** Home page: roles and internships only; volunteering stays on /experience. */
   hideVolunteer?: boolean;
 };
 
@@ -155,7 +155,7 @@ const Experience = ({
 
   const content = (
     <div>
-      <SectionHeader index="01" title="experience" className="mb-8" />
+      <SectionHeader index="03" title="experience" className="mb-8" />
 
       <div ref={railRef} className="mt-10 relative">
         <div className="absolute left-[7px] top-2 bottom-2 w-px bg-border/50" aria-hidden />
@@ -175,9 +175,9 @@ const Experience = ({
       {showViewAll && (displayed.length < experiences.length || hideVolunteer) && (
         <div className="mt-10 pl-10">
           <Link
-            to="/work"
-            onMouseEnter={() => prefetchRoute("/work")}
-            onFocus={() => prefetchRoute("/work")}
+            to="/experience"
+            onMouseEnter={() => prefetchRoute("/experience")}
+            onFocus={() => prefetchRoute("/experience")}
             className="hover-lift-sm group inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm text-foreground hover:border-foreground/40"
           >
             full history, including volunteering

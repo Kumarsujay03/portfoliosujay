@@ -49,7 +49,9 @@ const AppLayout = () => {
     const routesToPrefetch = [
       "/about",
       "/skills",
-      "/work",
+      "/experience",
+      "/research",
+      "/open-source",
       "/projects",
       "/certs",
       "/contact",

@@ -16,14 +16,14 @@ const PROOF: ProofLink[] = [
   },
 ];
 
-const OpenSource = ({ animateOnView = false }: { animateOnView?: boolean }) => {
+const OpenSource = ({ animateOnView = false, isPage = false }: { animateOnView?: boolean; isPage?: boolean }) => {
   const content = (
     <div>
-      <SectionHeader index="04" title="open source" className="mb-8" />
+      <SectionHeader index="07" title="open source" className="mb-8" />
 
       <div className="hud-frame p-5">
         <p className="font-mono text-[13px] text-foreground">
-          <span className="text-accent">{MERGED.length}</span> pull requests merged upstream
+          <span className="font-medium">{MERGED.length}</span> pull requests merged upstream
         </p>
 
         {MERGED.length > 0 ? (
@@ -65,6 +65,9 @@ const OpenSource = ({ animateOnView = false }: { animateOnView?: boolean }) => {
 
         <ProofLinks links={PROOF} className="mt-4" />
       </div>
+      {!isPage && (
+        <ProofLinks className="mt-6" links={[{ label: "open source page →", href: "/open-source" }]} />
+      )}
     </div>
   );
 

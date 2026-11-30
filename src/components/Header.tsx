@@ -1,19 +1,27 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Download, ArrowUpRight } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import ThemeToggle from "./ThemeToggle";
 import Logo from "./Logo";
 import { prefetchRoute } from "@/lib/routePrefetch";
 
-// Home-page sections, in page order.
+// Each item is its own page.
 const navItems = [
-  { label: "experience", href: "/#experience" },
-  { label: "projects", href: "/#projects" },
-  { label: "research", href: "/#research" },
-  { label: "oss", href: "/#open-source" },
-  { label: "writing", href: "/#writing" },
+  { label: "about", href: "/about" },
+  { label: "experience", href: "/experience" },
+  { label: "projects", href: "/projects" },
+  { label: "certs", href: "/certs" },
+  { label: "research", href: "/research" },
+  { label: "oss", href: "/open-source" },
+  { label: "writing", href: "/writing" },
 ];
+
+const linkClass = ({ isActive }: { isActive: boolean }) =>
+  [
+    "font-mono text-[13px] tracking-tight transition-colors relative py-1",
+    isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground",
+  ].join(" ");
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -44,20 +52,32 @@ const Header = () => {
             </span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-6">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-7">
             {navItems.map((item) => (
-              <Link
+              <NavLink
                 key={item.label}
                 to={item.href}
                 onClick={handleNavClick}
-                className="font-mono text-[13px] tracking-tight text-muted-foreground transition-colors hover:text-accent py-1"
+                onMouseEnter={() => prefetchRoute(item.href)}
+                onFocus={() => prefetchRoute(item.href)}
+                className={linkClass}
               >
-                {item.label}
-              </Link>
+                {({ isActive }) => (
+                  <span className="relative">
+                    {item.label}
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-underline"
+                        className="absolute -bottom-1 left-0 right-0 h-px bg-accent"
+                      />
+                    )}
+                  </span>
+                )}
+              </NavLink>
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center gap-2">
+          <div className="hidden lg:flex items-center gap-2">
             <ThemeToggle />
             <a
               href="/Resume_Sujay.pdf"
@@ -77,7 +97,7 @@ const Header = () => {
             </Link>
           </div>
 
-          <div className="flex md:hidden items-center gap-2">
+          <div className="flex lg:hidden items-center gap-2">
             <ThemeToggle />
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -99,14 +119,14 @@ const Header = () => {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={() => setIsMenuOpen(false)}
-              className="fixed inset-0 bg-background/70 backdrop-blur-sm z-50 md:hidden"
+              className="fixed inset-0 bg-background/70 backdrop-blur-sm z-50 lg:hidden"
             />
             <motion.div
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 28, stiffness: 240 }}
-              className="fixed top-0 right-0 h-full w-72 bg-card border-l border-border z-50 md:hidden"
+              className="fixed top-0 right-0 h-full w-72 bg-card border-l border-border z-50 lg:hidden"
             >
               <div className="p-5 border-b border-border flex items-center justify-between">
                 <span className="mono-label">menu</span>
@@ -127,14 +147,19 @@ const Header = () => {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: index * 0.04 + 0.05 }}
                   >
-                    <Link
+                    <NavLink
                       to={item.href}
                       onClick={handleNavClick}
-                      className="font-mono text-sm py-3 flex items-center justify-between border-b border-border/40 text-muted-foreground transition-colors hover:text-foreground"
+                      className={({ isActive }) =>
+                        [
+                          "font-mono text-sm py-3 flex items-center justify-between border-b border-border/40 transition-colors",
+                          isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground",
+                        ].join(" ")
+                      }
                     >
                       {item.label}
                       <ArrowUpRight className="w-4 h-4 opacity-40" />
-                    </Link>
+                    </NavLink>
                   </motion.div>
                 ))}
 

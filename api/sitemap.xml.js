@@ -12,7 +12,7 @@
 import { isWarehouseConfigured, getWarehouseBlogPosts } from "./_lib/warehouse.js";
 import { absoluteUrl, escapeHtml, resolveSiteUrl } from "./_lib/seo.js";
 
-const STATIC_ROUTES = ["/", "/about", "/skills", "/certs", "/work", "/projects", "/writing", "/contact"];
+const STATIC_ROUTES = ["/", "/about", "/skills", "/certs", "/experience", "/research", "/open-source", "/projects", "/writing", "/contact"];
 
 const todayIso = () => new Date().toISOString().slice(0, 10);
 

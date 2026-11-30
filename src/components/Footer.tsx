@@ -11,15 +11,18 @@ type FooterProps = {
 const socials = [
   { icon: Github, href: "https://github.com/Kumarsujay03", label: "GitHub" },
   { icon: Linkedin, href: "https://www.linkedin.com/in/kumarsujay03/", label: "LinkedIn" },
-  { icon: Mail, href: "mailto:mr.sujaykumar03@gmail.com", label: "Email" },
+  { icon: Mail, href: "mailto:hello@kumarsujay.com", label: "Email" },
 ];
 
 const navLinks = [
-  { label: "experience", href: "/#experience" },
-  { label: "projects", href: "/#projects" },
-  { label: "research", href: "/#research" },
-  { label: "open source", href: "/#open-source" },
-  { label: "writing", href: "/#writing" },
+  { label: "about", href: "/about" },
+  { label: "skills", href: "/skills" },
+  { label: "experience", href: "/experience" },
+  { label: "projects", href: "/projects" },
+  { label: "certs", href: "/certs" },
+  { label: "research", href: "/research" },
+  { label: "open source", href: "/open-source" },
+  { label: "writing", href: "/writing" },
   { label: "contact", href: "/contact" },
 ];
 

@@ -13,7 +13,7 @@ const stats = [
 const socials = [
   { icon: Github, href: "https://github.com/Kumarsujay03", label: "GitHub" },
   { icon: Linkedin, href: "https://www.linkedin.com/in/kumarsujay03/", label: "LinkedIn" },
-  { icon: Mail, href: "mailto:mr.sujaykumar03@gmail.com", label: "Email" },
+  { icon: Mail, href: "mailto:hello@kumarsujay.com", label: "Email" },
 ];
 
 const fadeUp: Variants = {
@@ -38,7 +38,7 @@ const Hero = () => {
               animate="show"
               className="flex flex-wrap items-center gap-3"
             >
-              <span className="pill border-accent/30 text-foreground">
+              <span className="pill text-foreground">
                 <span className="relative flex h-1.5 w-1.5">
                   <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-70 animate-ping" />
                   <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
@@ -66,7 +66,7 @@ const Hero = () => {
               variants={fadeUp}
               initial="hidden"
               animate="show"
-              className="mt-4 font-mono text-sm text-accent"
+              className="mt-4 font-mono text-sm text-muted-foreground"
             >
               <span className="mr-2 text-muted-foreground/50">{">"}</span>
               machine learning engineer · B.Tech ECE 2025
@@ -97,7 +97,7 @@ const Hero = () => {
                     to={`/${stat.href}`}
                     className="hud-frame inline-flex items-baseline gap-2 px-3 py-1.5 font-mono text-[11px] text-muted-foreground hover:text-foreground"
                   >
-                    <span className="text-sm text-accent">{stat.value}</span>
+                    <span className="text-sm font-medium text-foreground">{stat.value}</span>
                     {stat.label}
                   </Link>
                 </li>
@@ -112,15 +112,15 @@ const Hero = () => {
               className="mt-8 flex flex-wrap items-center gap-3"
             >
               <Link
-                to="/#projects"
+                to="/projects"
                 className="hover-lift-sm group inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm text-primary-foreground hover:opacity-90"
               >
                 projects
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
               <Link
-                to="/#research"
-                className="hover-lift-sm inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm text-foreground hover:border-accent/50"
+                to="/research"
+                className="hover-lift-sm inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm text-foreground hover:border-foreground/40"
               >
                 research
               </Link>

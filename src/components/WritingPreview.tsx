@@ -19,7 +19,7 @@ const WritingPreview = ({ animateOnView = false, limit = 4 }: { animateOnView?: 
 
   const content = (
     <div>
-      <SectionHeader index="05" title="writing" className="mb-8" />
+      <SectionHeader index="08" title="writing" className="mb-8" />
 
       <ul className="divide-y divide-border/60 border-y border-border/60">
         {shown.map((post) => (

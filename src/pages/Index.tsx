@@ -1,7 +1,10 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import Hero from "@/components/Hero";
+import About from "@/components/About";
+import Skills from "@/components/Skills";
 import Experience from "@/components/Experience";
+import Certifications from "@/components/Certifications";
 import Projects from "@/components/Projects";
 import Research from "@/components/Research";
 import OpenSource from "@/components/OpenSource";
@@ -51,11 +54,14 @@ const Index = () => {
       <div className="relative z-10">
         <Seo
           title="Home"
-          description="Sujay Kumar, ML engineer in Bengaluru. Experience, projects, research in progress, open source and writing, each linked to source."
+          description="Sujay Kumar, ML engineer in Bengaluru. About, skills, experience, certifications, projects, research, open source and writing."
         />
         <main>
           <Hero />
-          <Experience hideVolunteer showViewAll animateOnView />
+          <About animateOnView showPortrait={false} maxParagraphs={2} />
+          <Skills backgroundVariant="none" animateOnView />
+          <Experience limit={4} showViewAll animateOnView />
+          <Certifications backgroundVariant="none" animateOnView />
           <Projects animateOnView />
           <Research animateOnView />
           <OpenSource animateOnView />

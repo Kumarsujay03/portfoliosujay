@@ -19,6 +19,8 @@ const WorkPage = lazy(() => import("./pages/work/Index"));
 const ProjectsPage = lazy(() => import("./pages/projects/Index"));
 const ContactPage = lazy(() => import("./pages/contact/Index"));
 const BlogPostPage = lazy(() => import("./pages/blog/Post"));
+const ResearchPage = lazy(() => import("./pages/research/Index"));
+const OpenSourcePage = lazy(() => import("./pages/open-source/Index"));
 
 const queryClient = new QueryClient();
 
@@ -42,9 +44,14 @@ const App = () => (
                 <Route path="/" element={<Index />} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/skills" element={<SkillsPage />} />
-                <Route path="/work" element={<WorkPage />} />
+                <Route path="/experience" element={<WorkPage />} />
+                <Route path="/work" element={<Navigate to="/experience" replace />} />
                 <Route path="/projects" element={<ProjectsPage />} />
                 <Route path="/certs" element={<CertificationsPage />} />
+                <Route path="/certifications" element={<Navigate to="/certs" replace />} />
+                <Route path="/research" element={<ResearchPage />} />
+                <Route path="/open-source" element={<OpenSourcePage />} />
+                <Route path="/oss" element={<Navigate to="/open-source" replace />} />
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="/writing" element={<BlogPage />} />
                 <Route path="/writing/:slug" element={<BlogPostPage />} />

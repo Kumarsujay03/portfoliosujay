@@ -8,7 +8,7 @@ type ContactProps = {
   animateOnView?: boolean;
 };
 
-const EMAIL = "mr.sujaykumar03@gmail.com";
+const EMAIL = "hello@kumarsujay.com";
 
 const socials = [
   { icon: Github, href: "https://github.com/Kumarsujay03", label: "GitHub" },
@@ -19,7 +19,7 @@ const socials = [
 const Contact = ({ animateOnView = false }: ContactProps) => {
   const content = (
     <div>
-      <SectionHeader index="06" title="contact" className="mb-8" />
+      <SectionHeader index="09" title="contact" className="mb-8" />
 
       <p className="max-w-xl text-[14px] leading-relaxed text-muted-foreground">
         Open to research engineer and ML engineer roles. Email is the fastest way to reach me.

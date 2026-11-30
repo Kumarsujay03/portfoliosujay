@@ -2,8 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Monochrome base with a single cyan HUD accent (--accent): hairlines, corner
-   brackets, section indices, proof links and status dots. */
+/* Monochrome design system. --accent (signal green) is used sparingly:
+   status dots, active nav, link hover. */
 
 @layer base {
   :root {
@@ -25,7 +25,7 @@
     --muted: 0 0% 10%;
     --muted-foreground: 0 0% 55%;
 
-    --accent: 188 86% 56%;
+    --accent: 152 45% 55%;
     --accent-foreground: 0 0% 6%;
 
     --destructive: 0 60% 55%;
@@ -57,7 +57,7 @@
     --muted: 0 0% 96%;
     --muted-foreground: 0 0% 40%;
 
-    --accent: 192 85% 32%;
+    --accent: 152 40% 36%;
     --accent-foreground: 0 0% 98%;
 
     --destructive: 0 65% 48%;
@@ -131,7 +131,7 @@
      section share this so content lines up with the logo on the left and the
      contact button on the right. */
   .container-page {
-    @apply mx-auto w-full max-w-6xl px-5 md:px-8;
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12;
   }
 
   .mono-label {
@@ -151,46 +151,18 @@
     box-shadow: 0 6px 14px -8px hsl(0 0% 0% / 0.75);
   }
 
-  /* HUD frame: hairline border with cyan corner brackets. */
+  /* Card: rounded hairline border (replaces the old HUD corner-bracket frame). */
   .hud-frame {
-    @apply relative border border-border/70 bg-card/40;
-  }
-
-  .hud-frame::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    pointer-events: none;
-    --c: hsl(var(--accent) / 0.85);
-    --l: 10px;
-    background:
-      linear-gradient(var(--c), var(--c)) top left / var(--l) 1px no-repeat,
-      linear-gradient(var(--c), var(--c)) top left / 1px var(--l) no-repeat,
-      linear-gradient(var(--c), var(--c)) top right / var(--l) 1px no-repeat,
-      linear-gradient(var(--c), var(--c)) top right / 1px var(--l) no-repeat,
-      linear-gradient(var(--c), var(--c)) bottom left / var(--l) 1px no-repeat,
-      linear-gradient(var(--c), var(--c)) bottom left / 1px var(--l) no-repeat,
-      linear-gradient(var(--c), var(--c)) bottom right / var(--l) 1px no-repeat,
-      linear-gradient(var(--c), var(--c)) bottom right / 1px var(--l) no-repeat;
+    @apply relative rounded-xl border border-border bg-card/50 transition-colors;
   }
 
   .hud-frame:hover {
-    @apply border-accent/40;
+    @apply border-foreground/25;
   }
 
-  /* Proof link: bracketed mono label, e.g. [GitHub ↗]. */
+  /* Text link with a trailing arrow. */
   .proof-link {
-    @apply inline-flex items-center font-mono text-xs text-accent/90 transition-colors hover:text-foreground;
-  }
-
-  .proof-link::before {
-    content: "[";
-    @apply mr-0.5 text-muted-foreground/60;
-  }
-
-  .proof-link::after {
-    content: "]";
-    @apply ml-0.5 text-muted-foreground/60;
+    @apply inline-flex items-center font-mono text-xs text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline;
   }
 
   .fact {
@@ -199,7 +171,7 @@
 
   .fact::before {
     content: "";
-    @apply inline-block h-1 w-1 bg-accent;
+    @apply inline-block h-1 w-1 rounded-full bg-muted-foreground/60;
   }
 
   .surface {

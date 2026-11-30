@@ -245,7 +245,7 @@ const Certifications = ({ forceShowAll, animateOnView = false }: CertificationsP
   const hiddenCountTotal = categories.reduce((acc, c) => acc + c.hiddenCount, 0);
 
   const renderGrid = (items: CertificateWithComputed[]) => (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
       {items.map((cert, index) => (
         <CertCard key={getCertificateKey(cert, index)} cert={cert} index={index} />
       ))}
