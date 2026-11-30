@@ -7,7 +7,7 @@ present research interests, selected work, and writing.
 
 - Portfolio: https://portfoliosujay.vercel.app
 - GitHub: https://github.com/Kumarsujay03
-- Email: hello@kumarsujay.com
+- Email: contact@kumarsujay.com
 
 ## What's new in v2.0
 
