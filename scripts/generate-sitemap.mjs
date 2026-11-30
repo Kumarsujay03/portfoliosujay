@@ -58,7 +58,8 @@ const normalizeBaseUrl = (raw) => {
 const resolveSiteUrl = (fileEnv) => {
   // Preferred explicit config (works locally + in CI)
   const explicit = normalizeBaseUrl(
-    process.env.VITE_SITE_URL ||
+    "https://kumarsujay.com" ||
+      process.env.VITE_SITE_URL ||
       process.env.SITE_URL ||
       process.env.PUBLIC_SITE_URL ||
       fileEnv.VITE_SITE_URL ||

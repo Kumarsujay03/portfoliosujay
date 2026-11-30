@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
+import { SITE_URL, SITE_NAME, DEFAULT_DESCRIPTION, OG_IMAGE, PAGES, fullTitleFor } from "@/data/seoPages";
 
 type SeoProps = {
   title?: string;
@@ -8,12 +9,6 @@ type SeoProps = {
   noIndex?: boolean;
   type?: "website" | "article";
   jsonLd?: Record<string, unknown>;
-};
-
-const getSiteUrl = () => {
-  const fromEnv = import.meta.env.VITE_SITE_URL as string | undefined;
-  if (fromEnv && fromEnv.trim().length > 0) return fromEnv.replace(/\/$/, "");
-  return null;
 };
 
 const IMAGE_MIME: Record<string, string> = {
@@ -32,24 +27,29 @@ const getImageMimeType = (url: string): string | undefined => {
 
 const Seo = ({
   title,
-  description = "Sujay Kumar, ML engineer in Bengaluru. LLM evaluation, tool use and Indic-language NLP. Projects, research in progress and writing, each linked to source.",
-  imagePath = "/og-image.png",
+  description,
+  imagePath = OG_IMAGE,
   noIndex = false,
   type = "website",
   jsonLd,
 }: SeoProps) => {
   const { pathname } = useLocation();
-  const siteUrl = getSiteUrl();
+  const siteUrl = SITE_URL;
+  // Static pages take their title/description from the shared SEO table so the
+  // browser and the crawler prerender always agree.
+  const page = PAGES[pathname.replace(/\/+$/, "") || "/"];
+  const pageTitle = page && !noIndex && type !== "article" ? page.title : title;
+  const pageDescription =
+    (page && !noIndex && type !== "article" ? page.description : description) ?? DEFAULT_DESCRIPTION;
 
   // Descriptions must be single-line (Warehouse summaries may contain newlines).
-  const metaDescription = description.replace(/\s+/g, " ").trim();
+  const metaDescription = pageDescription.replace(/\s+/g, " ").trim();
 
-  const baseTitle = "Sujay Kumar";
-  const defaultTitle = `${baseTitle} - Machine Learning Engineer`;
-  const fullTitle = pathname === "/" ? defaultTitle : title ? `${title} | ${baseTitle}` : defaultTitle;
+  const baseTitle = SITE_NAME;
+  const fullTitle = fullTitleFor(pathname, pageTitle);
 
-  const normalizedPath = pathname === "/" ? "" : pathname;
-  const canonicalUrl = siteUrl ? `${siteUrl}${normalizedPath}` : null;
+  const normalizedPath = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
+  const canonicalUrl = `${siteUrl}${normalizedPath}`;
   const ogUrl = canonicalUrl;
   const imageIsAbsolute = /^https?:\/\//i.test(imagePath);
   const ogImage = imageIsAbsolute ? imagePath : siteUrl ? `${siteUrl}${imagePath}` : imagePath;
@@ -58,7 +58,7 @@ const Seo = ({
   // Only declare pixel dimensions for our own generated card, which really is
   // 1200x630. Post images come from Warehouse at arbitrary sizes, and claiming
   // the wrong dimensions makes some crawlers skip the large preview card.
-  const imageIsDefault = /(^|\/)og-image\.png$/i.test(imagePath);
+  const imageIsDefault = /(^|\/)og-image\.(?:png|jpg)$/i.test(imagePath);
 
   return (
     <Helmet>

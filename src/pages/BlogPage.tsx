@@ -13,7 +13,7 @@ const BlogPage = () => {
         title="Writing"
         description="Notes on ML, research, and building — papers, ideas, and lessons from turning research into working systems."
       />
-      <main className="pt-24 cv-auto">
+      <main className="page-main pt-14 cv-auto">
         <Blog backgroundVariant="none" />
       </main>
       <FooterBridge />

@@ -31,8 +31,8 @@ const Footer = ({ showSocialLinks }: FooterProps) => {
 
   return (
     <footer className="relative border-t border-border/60">
-      <div className="container-page py-12">
-        <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+      <div className="container-page py-10">
+        <div className="grid gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:items-start md:gap-16">
           <div>
             <div className="flex items-center gap-2.5">
               <Logo className="h-6 w-6 text-foreground" />
@@ -57,8 +57,8 @@ const Footer = ({ showSocialLinks }: FooterProps) => {
             </div>
           </div>
 
-          <nav className="flex flex-col gap-2">
-            <span className="mono-label mb-1">navigate</span>
+          <nav className="grid w-full grid-cols-2 gap-x-8 gap-y-2.5 sm:grid-cols-3">
+            <span className="mono-label col-span-full mb-1">navigate</span>
             {navLinks.map((link) => (
               <Link
                 key={link.label}

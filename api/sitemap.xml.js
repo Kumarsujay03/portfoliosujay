@@ -11,26 +11,36 @@
 
 import { isWarehouseConfigured, getWarehouseBlogPosts } from "./_lib/warehouse.js";
 import { absoluteUrl, escapeHtml, resolveSiteUrl } from "./_lib/seo.js";
+import { PAGES } from "../src/data/seoPages.js";
 
-const STATIC_ROUTES = ["/", "/about", "/skills", "/certs", "/experience", "/research", "/open-source", "/projects", "/writing", "/contact"];
+const STATIC_ROUTES = Object.keys(PAGES);
 
 const todayIso = () => new Date().toISOString().slice(0, 10);
 
-const urlEntry = (loc, lastmod) =>
-  ["  <url>", `    <loc>${escapeHtml(loc)}</loc>`, `    <lastmod>${escapeHtml(lastmod)}</lastmod>`, "  </url>"].join(
-    "\n",
-  );
+const urlEntry = (loc, lastmod, changefreq, priority) =>
+  [
+    "  <url>",
+    `    <loc>${escapeHtml(loc)}</loc>`,
+    `    <lastmod>${escapeHtml(lastmod)}</lastmod>`,
+    changefreq ? `    <changefreq>${changefreq}</changefreq>` : "",
+    priority ? `    <priority>${priority}</priority>` : "",
+    "  </url>",
+  ]
+    .filter(Boolean)
+    .join("\n");
 
 export default async function handler(_req, res) {
   const today = todayIso();
-  const entries = STATIC_ROUTES.map((route) => urlEntry(absoluteUrl(route), today));
+  const entries = STATIC_ROUTES.map((route) =>
+    urlEntry(absoluteUrl(route), today, PAGES[route].changefreq, PAGES[route].priority),
+  );
 
   if (isWarehouseConfigured()) {
     try {
       const posts = await getWarehouseBlogPosts();
       for (const post of posts) {
         const lastmod = (post.updatedAt || post.publishedAt || "").slice(0, 10) || post.date || today;
-        entries.push(urlEntry(absoluteUrl(`/writing/${post.slug}`), lastmod));
+        entries.push(urlEntry(absoluteUrl(`/writing/${post.slug}`), lastmod, "monthly", "0.6"));
       }
     } catch (error) {
       console.error("Sitemap: Warehouse fetch failed, serving static routes only:", error);

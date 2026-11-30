@@ -9,7 +9,7 @@ const Page = () => (
   <div className="min-h-screen bg-background scroll-smooth relative overflow-hidden">
     <PageBackground variant="work" />
     <Seo title="Open source" description="Open-source contributions — merged upstream pull requests, each linked to source." />
-    <main className="pt-20 cv-auto">
+    <main className="page-main pt-14 cv-auto">
       <OpenSource isPage />
     </main>
     <FooterBridge />

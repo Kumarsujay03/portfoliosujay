@@ -26,6 +26,7 @@ import {
   escapeHtml,
   absoluteUrl,
 } from "./_lib/seo.js";
+import { PAGES, fullTitleFor } from "../src/data/seoPages.js";
 
 let cachedTemplate = null;
 
@@ -75,12 +76,11 @@ const readTemplate = async () => {
  */
 const stripDefaultHead = (html) =>
   html
-    .replace(/<title>[\s\S]*?<\/title>/i, "")
-    .replace(/<meta\s+name="description"[^>]*>/i, "")
-    .replace(/<meta\s+name="robots"[^>]*>/i, "")
-    .replace(/<link\s+rel="canonical"[^>]*>/i, "")
-    .replace(/<meta\s+property="og:[^"]*"[^>]*>/gi, "")
-    .replace(/<meta\s+name="twitter:[^"]*"[^>]*>/gi, "");
+    .replace(/<title\b[^>]*>[\s\S]*?<\/title>/i, "")
+    .replace(/<meta\b[^>]*\sname="(?:description|robots)"[^>]*>/gi, "")
+    .replace(/<link\b[^>]*\srel="canonical"[^>]*>/gi, "")
+    .replace(/<meta\b[^>]*\sproperty="og:[^"]*"[^>]*>/gi, "")
+    .replace(/<meta\b[^>]*\sname="twitter:[^"]*"[^>]*>/gi, "");
 
 /** Render the post body (plain text with \n) as escaped, paragraph HTML. */
 const renderBodyHtml = (text) => {
@@ -172,6 +172,61 @@ const slugFromReq = (req) => {
   return match ? decodeURIComponent(match[1]) : null;
 };
 
+
+let cachedContent = null;
+const readContent = async () => {
+  if (cachedContent) return cachedContent;
+  try {
+    const mod = await import("./_lib/site-content.js");
+    cachedContent = mod?.SITE_CONTENT ?? null;
+  } catch {
+    cachedContent = null;
+  }
+  return cachedContent;
+};
+
+const NAV = [
+  ["/", "Home"], ["/about", "About"], ["/experience", "Experience"], ["/projects", "Projects"],
+  ["/certs", "Certifications"], ["/research", "Research"], ["/open-source", "Open source"],
+  ["/writing", "Writing"], ["/skills", "Skills"], ["/contact", "Contact"],
+];
+
+const li = (items) => `<ul>${items.map((i) => `<li>${i}</li>`).join("")}</ul>`;
+const esc = escapeHtml;
+
+/** Visible text for a static page, so raw-HTML crawlers index real content. */
+const renderStaticBody = (route, page, c) => {
+  const parts = [`<h1>${esc(page.h1)}</h1>`, `<p>${esc(page.description)}</p>`];
+  if (c) {
+    const projects = () =>
+      li(c.projects.map((p) => `<a href="${esc(p.href || "")}">${esc(p.title)}</a>: ${esc(p.summary)} (${esc((p.stack || []).join(", "))})`));
+    const exp = () =>
+      li(c.experiences.map((e) => `<strong>${esc(e.role)}</strong>, ${esc(e.company)} (${esc(e.start)} to ${esc(e.end || "")})${e.description ? `: ${esc(e.description)}` : ""}`));
+    const certs = () =>
+      li(c.certificates.map((x) => `<a href="${esc(x.link || "")}">${esc(x.name)}</a>, ${esc(x.issuer)}${x.date ? `, ${esc(x.date)}` : ""}`));
+    const about = () => c.about.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("");
+    const skills = () => li(c.skills.map((g) => `<strong>${esc(g.name)}</strong>: ${esc(g.items.join(", "))}`));
+    if (route === "/") {
+      parts.push(`<h2>About</h2>${about()}`, `<h2>Projects</h2>${projects()}`, `<h2>Experience</h2>${exp()}`);
+    } else if (route === "/about") parts.push(about());
+    else if (route === "/projects") parts.push(projects());
+    else if (route === "/experience") parts.push(exp());
+    else if (route === "/certs") parts.push(certs());
+    else if (route === "/skills") parts.push(skills());
+    else if (route === "/contact")
+      parts.push(`<p>Email: <a href="mailto:hello@kumarsujay.com">hello@kumarsujay.com</a></p>`);
+  }
+  parts.push(`<nav>${li(NAV.map(([href, label]) => `<a href="${esc(absoluteUrl(href))}">${esc(label)}</a>`))}</nav>`);
+  return `<section>${parts.join("\n      ")}</section>`;
+};
+
+const staticRouteFromReq = (req) => {
+  const q = req.query && typeof req.query.path === "string" ? req.query.path : null;
+  if (q === null) return null;
+  const route = q === "" ? "/" : `/${q.replace(/^\/+|\/+$/g, "")}`;
+  return PAGES[route] && route !== "/writing" ? route : null;
+};
+
 export default async function handler(req, res) {
   const template = await readTemplate();
   if (!template) {
@@ -182,6 +237,21 @@ export default async function handler(req, res) {
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   // Let CDNs cache prerendered HTML briefly; posts update on next fetch.
   res.setHeader("Cache-Control", "public, max-age=0, s-maxage=300, stale-while-revalidate=600");
+
+  // Static pages (home, about, projects, ...): per-page head + visible text.
+  const route = staticRouteFromReq(req);
+  if (route) {
+    const page = PAGES[route];
+    const headTags = buildHeadTags({
+      title: fullTitleFor(route, page.title),
+      description: page.description,
+      canonicalPath: route,
+      type: "website",
+    });
+    const html = compose(template, headTags, renderStaticBody(route, page, await readContent()));
+    res.setHeader("Cache-Control", "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400");
+    return res.status(200).send(html);
+  }
 
   // No Warehouse config -> return the plain shell so the SPA still works.
   if (!isWarehouseConfigured()) {
@@ -216,7 +286,7 @@ export default async function handler(req, res) {
       title: post.title,
       description: post.summary || post.title,
       canonicalPath: `/writing/${post.slug}`,
-      image: post.image || "/og-image.png",
+      image: post.image || "/og-image.jpg",
       type: "article",
       post,
     });
@@ -226,8 +296,8 @@ export default async function handler(req, res) {
 
   // Blog index
   const headTags = buildHeadTags({
-    title: "Writing",
-    description: "Notes on ML, research, and building — papers, ideas, and lessons from turning research into working systems.",
+    title: fullTitleFor("/writing", PAGES["/writing"].title),
+    description: PAGES["/writing"].description,
     canonicalPath: "/writing",
     type: "website",
   });

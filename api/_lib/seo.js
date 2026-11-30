@@ -3,6 +3,8 @@
  * SERVER-SIDE ONLY (under api/_lib, never bundled to the browser).
  */
 
+import { SITE_URL } from "../../src/data/seoPages.js";
+
 /** Escape text for safe insertion into HTML element content. */
 export const escapeHtml = (value) =>
   String(value ?? "")
@@ -33,6 +35,10 @@ export const jsonLdSafe = (obj) =>
 
 /** Resolve the public site origin from env (no trailing slash). */
 export const resolveSiteUrl = (env = process.env) => {
+  // The production domain is fixed in src/data/seoPages.js. Env vars are
+  // ignored for this on purpose: a stale VITE_SITE_URL once pointed every
+  // canonical and sitemap URL at a dead domain.
+  if (SITE_URL) return SITE_URL;
   const candidates = [
     env.VITE_SITE_URL,
     env.SITE_URL,
@@ -63,7 +69,7 @@ export const absoluteUrl = (path, env = process.env) => {
 const BASE_TITLE = "Sujay Kumar";
 
 /** Our generated preview card, whose exact dimensions we know. */
-const DEFAULT_OG_IMAGE = "/og-image.png";
+const DEFAULT_OG_IMAGE = "/og-image.jpg";
 const DEFAULT_OG_WIDTH = "1200";
 const DEFAULT_OG_HEIGHT = "630";
 
@@ -96,7 +102,7 @@ export const buildHeadTags = (meta, env = process.env) => {
   const fullTitle =
     meta.type === "article" && meta.title
       ? `${meta.title} | ${BASE_TITLE}`
-      : meta.title || `${BASE_TITLE} - Machine Learning Engineer`;
+      : meta.title || `${BASE_TITLE} | Machine Learning Engineer, Bengaluru`;
 
   // Meta descriptions must be single-line; collapse newlines/whitespace.
   const description = (meta.description || `${BASE_TITLE} — ML engineer in Bengaluru: LLM evaluation, tool use and Indic-language NLP.`)
@@ -112,7 +118,7 @@ export const buildHeadTags = (meta, env = process.env) => {
   // card: post images come from Warehouse at arbitrary sizes, and advertising
   // the wrong dimensions makes some crawlers skip the large card entirely.
   const imageMime = imageMimeType(rawImage);
-  const imageIsDefault = /(^|\/)og-image\.png$/i.test(rawImage);
+  const imageIsDefault = /(^|\/)og-image\.(?:png|jpg)$/i.test(rawImage);
 
   const tags = [
     `<title>${escapeHtml(fullTitle)}</title>`,

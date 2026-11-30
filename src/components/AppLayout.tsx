@@ -1,6 +1,7 @@
 import Header from "@/components/Header";
 import RouteScrollToTop from "@/components/RouteScrollToTop";
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
+import { PAGES } from "@/data/seoPages";
 import { Suspense, useEffect } from "react";
 import CustomCursor from "@/components/CustomCursor";
 import AnimatedFavicon from "@/components/AnimatedFavicon";
@@ -17,12 +18,14 @@ const PageLoader = () => (
 );
 
 const AppLayout = () => {
+  const { pathname } = useLocation();
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const lenis = new Lenis({
-      duration: 1.1,
+      // Shorter easing: smooth, without the floaty lag of the old 1.1 s.
+      duration: 0.8,
       smoothWheel: true,
       syncTouch: true,
       touchMultiplier: 1.1,
@@ -77,12 +80,18 @@ const AppLayout = () => {
     return () => clearTimeout(timeout);
   }, []);
 
+  // One <h1> per page for search engines and screen readers. Home and writing
+  // render their own visible <h1>.
+  const pageHeading =
+    pathname !== "/" && pathname !== "/writing" ? PAGES[pathname.replace(/\/+$/, "")]?.h1 : undefined;
+
   return (
     <>
       <AnimatedFavicon />
       <CustomCursor />
       <RouteScrollToTop />
       <Header />
+      {pageHeading && <h1 className="sr-only">{pageHeading}</h1>}
       <Suspense fallback={<PageLoader />}>
         <Outlet />
       </Suspense>

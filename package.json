@@ -13,7 +13,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/generate-sitemap.mjs && node scripts/generate-og-image.mjs && node scripts/generate-favicon.mjs && vite build && node scripts/emit-prerender-template.mjs",
+    "build": "node scripts/generate-sitemap.mjs && node scripts/generate-llms.mjs && node scripts/generate-favicon.mjs && vite build && node scripts/emit-prerender-template.mjs",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",

@@ -9,7 +9,7 @@ const Page = () => (
   <div className="min-h-screen bg-background scroll-smooth relative overflow-hidden">
     <PageBackground variant="work" />
     <Seo title="Research" description="Research in progress — IndicToolBench and gpt2.go, with repos and results linked as they are published." />
-    <main className="pt-20 cv-auto">
+    <main className="page-main pt-14 cv-auto">
       <Research isPage />
     </main>
     <FooterBridge />

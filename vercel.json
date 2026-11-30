@@ -1,19 +1,65 @@
 {
   "redirects": [
-    { "source": "/blog", "destination": "/writing", "permanent": true },
-    { "source": "/work", "destination": "/experience", "permanent": true },
-    { "source": "/blog/:slug", "destination": "/writing/:slug", "permanent": true }
+    {
+      "source": "/blog",
+      "destination": "/writing",
+      "permanent": true
+    },
+    {
+      "source": "/work",
+      "destination": "/experience",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/writing/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/certifications",
+      "destination": "/certs",
+      "permanent": true
+    },
+    {
+      "source": "/oss",
+      "destination": "/open-source",
+      "permanent": true
+    }
   ],
   "rewrites": [
-    { "source": "/sitemap.xml", "destination": "/api/sitemap.xml" },
-
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap.xml"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(bot|crawl|spider|slurp|bingpreview|facebookexternalhit|facebot|twitterbot|linkedinbot|embedly|quora link preview|pinterest|slackbot|slack-imgproxy|vkshare|w3c_validator|whatsapp|telegrambot|discordbot|googlebot|google-inspectiontool|applebot|baiduspider|yandex|duckduckbot|ia_archiver|redditbot|skypeuripreview|petalbot|gptbot|oai-searchbot|chatgpt-user|claudebot|claude-user|claude-searchbot|anthropic-ai|perplexitybot|perplexity-user|google-extended|applebot-extended|meta-externalagent|meta-externalfetcher|amazonbot|youbot|cohere-ai|ccbot|duckassistbot|mistralai-user|Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google|AdsBot-Google|Mediapartners-Google|APIs-Google|FeedFetcher-Google|Google-Read-Aloud|LinkedInBot|Twitterbot|Slackbot|Slack-ImgProxy|WhatsApp|TelegramBot|Discordbot|Applebot|Applebot-Extended|DuckDuckBot|DuckAssistBot|YandexBot|Baiduspider|SkypeUriPreview|Pinterestbot|Embedly|Quora Link Preview|GPTBot|OAI-SearchBot|ChatGPT-User|ClaudeBot|Claude-User|Claude-SearchBot|Claude-Web|PerplexityBot|Perplexity-User|Amazonbot|Meta-ExternalAgent|Meta-ExternalFetcher|YouBot|CCBot|cohere-ai|MistralAI-User|Bytespider|PetalBot|Iframely|Mastodon|Bluesky).*"
+        }
+      ],
+      "destination": "/api/prerender?path="
+    },
+    {
+      "source": "/:page(about|experience|projects|certs|research|open-source|skills|contact)",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(bot|crawl|spider|slurp|bingpreview|facebookexternalhit|facebot|twitterbot|linkedinbot|embedly|quora link preview|pinterest|slackbot|slack-imgproxy|vkshare|w3c_validator|whatsapp|telegrambot|discordbot|googlebot|google-inspectiontool|applebot|baiduspider|yandex|duckduckbot|ia_archiver|redditbot|skypeuripreview|petalbot|gptbot|oai-searchbot|chatgpt-user|claudebot|claude-user|claude-searchbot|anthropic-ai|perplexitybot|perplexity-user|google-extended|applebot-extended|meta-externalagent|meta-externalfetcher|amazonbot|youbot|cohere-ai|ccbot|duckassistbot|mistralai-user|Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google|AdsBot-Google|Mediapartners-Google|APIs-Google|FeedFetcher-Google|Google-Read-Aloud|LinkedInBot|Twitterbot|Slackbot|Slack-ImgProxy|WhatsApp|TelegramBot|Discordbot|Applebot|Applebot-Extended|DuckDuckBot|DuckAssistBot|YandexBot|Baiduspider|SkypeUriPreview|Pinterestbot|Embedly|Quora Link Preview|GPTBot|OAI-SearchBot|ChatGPT-User|ClaudeBot|Claude-User|Claude-SearchBot|Claude-Web|PerplexityBot|Perplexity-User|Amazonbot|Meta-ExternalAgent|Meta-ExternalFetcher|YouBot|CCBot|cohere-ai|MistralAI-User|Bytespider|PetalBot|Iframely|Mastodon|Bluesky).*"
+        }
+      ],
+      "destination": "/api/prerender?path=:page"
+    },
     {
       "source": "/writing",
       "has": [
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(bot|crawl|spider|slurp|bingpreview|facebookexternalhit|facebot|twitterbot|linkedinbot|embedly|quora link preview|pinterest|slackbot|slack-imgproxy|vkshare|w3c_validator|whatsapp|telegrambot|discordbot|googlebot|google-inspectiontool|applebot|baiduspider|yandex|duckduckbot|ia_archiver|redditbot|skypeuripreview|petalbot).*"
+          "value": ".*(bot|crawl|spider|slurp|bingpreview|facebookexternalhit|facebot|twitterbot|linkedinbot|embedly|quora link preview|pinterest|slackbot|slack-imgproxy|vkshare|w3c_validator|whatsapp|telegrambot|discordbot|googlebot|google-inspectiontool|applebot|baiduspider|yandex|duckduckbot|ia_archiver|redditbot|skypeuripreview|petalbot|gptbot|oai-searchbot|chatgpt-user|claudebot|claude-user|claude-searchbot|anthropic-ai|perplexitybot|perplexity-user|google-extended|applebot-extended|meta-externalagent|meta-externalfetcher|amazonbot|youbot|cohere-ai|ccbot|duckassistbot|mistralai-user|Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google|AdsBot-Google|Mediapartners-Google|APIs-Google|FeedFetcher-Google|Google-Read-Aloud|LinkedInBot|Twitterbot|Slackbot|Slack-ImgProxy|WhatsApp|TelegramBot|Discordbot|Applebot|Applebot-Extended|DuckDuckBot|DuckAssistBot|YandexBot|Baiduspider|SkypeUriPreview|Pinterestbot|Embedly|Quora Link Preview|GPTBot|OAI-SearchBot|ChatGPT-User|ClaudeBot|Claude-User|Claude-SearchBot|Claude-Web|PerplexityBot|Perplexity-User|Amazonbot|Meta-ExternalAgent|Meta-ExternalFetcher|YouBot|CCBot|cohere-ai|MistralAI-User|Bytespider|PetalBot|Iframely|Mastodon|Bluesky).*"
         }
       ],
       "destination": "/api/prerender"
@@ -24,18 +70,47 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(bot|crawl|spider|slurp|bingpreview|facebookexternalhit|facebot|twitterbot|linkedinbot|embedly|quora link preview|pinterest|slackbot|slack-imgproxy|vkshare|w3c_validator|whatsapp|telegrambot|discordbot|googlebot|google-inspectiontool|applebot|baiduspider|yandex|duckduckbot|ia_archiver|redditbot|skypeuripreview|petalbot).*"
+          "value": ".*(bot|crawl|spider|slurp|bingpreview|facebookexternalhit|facebot|twitterbot|linkedinbot|embedly|quora link preview|pinterest|slackbot|slack-imgproxy|vkshare|w3c_validator|whatsapp|telegrambot|discordbot|googlebot|google-inspectiontool|applebot|baiduspider|yandex|duckduckbot|ia_archiver|redditbot|skypeuripreview|petalbot|gptbot|oai-searchbot|chatgpt-user|claudebot|claude-user|claude-searchbot|anthropic-ai|perplexitybot|perplexity-user|google-extended|applebot-extended|meta-externalagent|meta-externalfetcher|amazonbot|youbot|cohere-ai|ccbot|duckassistbot|mistralai-user|Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google|AdsBot-Google|Mediapartners-Google|APIs-Google|FeedFetcher-Google|Google-Read-Aloud|LinkedInBot|Twitterbot|Slackbot|Slack-ImgProxy|WhatsApp|TelegramBot|Discordbot|Applebot|Applebot-Extended|DuckDuckBot|DuckAssistBot|YandexBot|Baiduspider|SkypeUriPreview|Pinterestbot|Embedly|Quora Link Preview|GPTBot|OAI-SearchBot|ChatGPT-User|ClaudeBot|Claude-User|Claude-SearchBot|Claude-Web|PerplexityBot|Perplexity-User|Amazonbot|Meta-ExternalAgent|Meta-ExternalFetcher|YouBot|CCBot|cohere-ai|MistralAI-User|Bytespider|PetalBot|Iframely|Mastodon|Bluesky).*"
         }
       ],
       "destination": "/api/prerender?slug=:slug"
     },
-
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
   ],
   "headers": [
     {
       "source": "/sitemap.xml",
-      "headers": [{ "key": "Content-Type", "value": "application/xml; charset=utf-8" }]
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/llms(.*).txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=3600"
+        }
+      ]
+    },
+    {
+      "source": "/robots.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
     }
   ]
 }

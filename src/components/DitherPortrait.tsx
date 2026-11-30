@@ -9,7 +9,7 @@ type DitherPortraitProps = {
 };
 
 const DitherPortrait = ({
-  src = "/sujay.png",
+  src = "/sujay-1000.png",
   alt = "Sujay Kumar",
   initials = "SK",
   label = "/ ml engineer",
@@ -24,8 +24,11 @@ const DitherPortrait = ({
           src={src}
           alt={alt}
           onError={() => setFailed(true)}
+          width={1000}
+          height={1094}
           loading="eager"
           decoding="async"
+          fetchPriority="high"
           className="block h-auto w-full object-contain"
         />
       ) : (

@@ -66,7 +66,7 @@ const NeuralField = ({
     let ry: number[] = [];
     let width = 0;
     let height = 0;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     let fg = readForeground();
 
     const reduced = prefersReducedMotion();
@@ -81,12 +81,13 @@ const NeuralField = ({
       const rect = canvas.getBoundingClientRect();
       width = rect.width;
       height = rect.height;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.max(14, Math.round(((width * height) / 1_000_000) * density));
+      // Capped: link checks grow with count squared, and this runs every frame.
+      const count = Math.min(90, Math.max(14, Math.round(((width * height) / 1_000_000) * density)));
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -232,7 +233,15 @@ const NeuralField = ({
 
     let rafId = 0;
     let lastSpawn = 0;
+    let lastFrame = 0;
     const loop = (t: number) => {
+      // The field drifts slowly, so 30 fps looks the same and halves the cost
+      // that competes with scrolling. Skip work entirely while the tab is hidden.
+      if (document.hidden || t - lastFrame < 32) {
+        rafId = requestAnimationFrame(loop);
+        return;
+      }
+      lastFrame = t;
       if (!reduced && t - lastSpawn > 520) {
         spawnPulse();
         lastSpawn = t;

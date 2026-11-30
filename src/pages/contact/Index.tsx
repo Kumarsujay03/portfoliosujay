@@ -9,7 +9,7 @@ const ContactPage = () => {
     <div className="min-h-screen bg-background scroll-smooth relative overflow-hidden">
       <PageBackground variant="contact" />
       <Seo title="Contact" description="Get in touch with Sujay Kumar — email and social links." />
-      <main className="min-h-[70vh] pt-20">
+      <main className="page-main min-h-[70vh] pt-14">
         <Contact hideLabel={true} />
       </main>
       <Footer/>

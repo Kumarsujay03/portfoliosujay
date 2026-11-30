@@ -6,6 +6,7 @@ import FooterBridge from "@/components/FooterBridge";
 import PageBackground from "@/components/PageBackground";
 import ScrollToTop from "@/components/ScrollToTop";
 import Seo from "@/components/Seo";
+import { SITE_URL } from "@/data/seoPages";
 import { useBlogPost } from "@/lib/blog";
 import { renderMarkdown, renderPlainText } from "@/lib/markdown";
 import { getBlogImgSrc, getBlogWebpSrc } from "@/lib/blogImages";
@@ -87,9 +88,9 @@ const BlogPostPage = () => {
   const plainBody = typeof post.body === "string" ? post.body : null;
   const legacyParagraphs = Array.isArray(post.body) ? post.body : [];
 
-  const siteUrl = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, "");
+  const siteUrl = SITE_URL;
   const postUrl = siteUrl ? `${siteUrl}/writing/${post.slug}` : undefined;
-  const ogImagePath = post.image && /^https?:\/\//i.test(post.image) ? post.image : "/og-image.png";
+  const ogImagePath = post.image && /^https?:\/\//i.test(post.image) ? post.image : "/og-image.jpg";
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",

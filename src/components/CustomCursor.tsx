@@ -54,12 +54,12 @@ export default function CustomCursor() {
 
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d") ?? null;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     let fg = readForeground();
 
     const resize = () => {
       if (!canvas) return;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.floor(window.innerWidth * dpr);
       canvas.height = Math.floor(window.innerHeight * dpr);
       ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -100,12 +100,16 @@ export default function CustomCursor() {
 
     let lastTs = performance.now();
     let rafId = 0;
+    let canvasDirty = true;
     const loop = (ts: number) => {
       const dt = Math.min(48, ts - lastTs);
       lastTs = ts;
 
-      if (ctx) {
+      // Idle: once the trail has faded and the canvas is clear, skip the
+      // full-screen clear/redraw until the pointer moves again.
+      if (ctx && (trail.length > 0 || canvasDirty)) {
         ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        canvasDirty = trail.length > 0;
 
         for (const node of trail) node.life += dt;
         while (trail.length && trail[0].life >= trail[0].maxLife) trail.shift();
