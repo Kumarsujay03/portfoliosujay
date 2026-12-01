@@ -5,15 +5,15 @@
     "group": "ml",
     "stack": [
       "Python",
+      "ONNX Runtime",
       "OpenCV",
-      "ONNX",
       "PAM"
     ],
-    "summary": "Face unlock for the GNOME login and lock screens. YuNet detection, two face-embedding models (SFace for a fast first check, AuraFace/ArcFace-ResNet100 to confirm) and a MiniFASNet anti-spoofing check against photos and screens, all on the CPU.",
+    "summary": "Face unlock for the GNOME login and lock screens: two face-embedding models (SFace, AuraFace) and a MiniFASNet anti-spoofing check, all on the CPU. Learns your changing look only from unlocks a fingerprint or password confirms.",
     "facts": [
       "2 embedding models + 1 anti-spoof model",
       "CPU only",
-      "v1.4.0 · 3 releases"
+      "v1.5.0 · 4 releases"
     ],
     "links": [
       {
@@ -21,8 +21,8 @@
         "href": "https://github.com/Kumarsujay03/facelock"
       },
       {
-        "label": "Release v1.4.0",
-        "href": "https://github.com/Kumarsujay03/facelock/releases/tag/v1.4.0"
+        "label": "Release v1.5.0",
+        "href": "https://github.com/Kumarsujay03/facelock/releases/tag/v1.5.0"
       }
     ],
     "image": "facelock.png"
@@ -156,27 +156,58 @@
     "image": "wharfdrop.png"
   },
   {
-    "id": "guardpost",
-    "title": "guardpost",
+    "id": "sentrix",
+    "title": "sentrix",
     "group": "systems",
     "stack": [
-      "Python"
+      "Python",
+      "GTK 4",
+      "ClamAV",
+      "YARA"
     ],
-    "summary": "Checks every git clone and npm/pip install for malware before it runs, plus weekly sweeps and boot audits.",
+    "summary": "Laptop security for developers (formerly Guardpost): checks every git clone and npm/pip install for malware, audits logins, runs full-disk ClamAV + YARA scans from a GTK 4 app, and self-heals vulnerable dependencies with rollback.",
     "facts": [
-      "v1.0.0"
+      "16/22 vulnerable deps auto-fixed",
+      "v2.1.0 · 3 releases"
     ],
     "links": [
       {
         "label": "GitHub",
-        "href": "https://github.com/Kumarsujay03/guardpost"
+        "href": "https://github.com/Kumarsujay03/sentrix"
       },
       {
-        "label": "Release v1.0.0",
-        "href": "https://github.com/Kumarsujay03/guardpost/releases/tag/v1.0.0"
+        "label": "Release v2.1.0",
+        "href": "https://github.com/Kumarsujay03/sentrix/releases/tag/v2.1.0"
       }
     ],
-    "image": "guardpost.png"
+    "image": "sentrix.png"
+  },
+  {
+    "id": "nexora",
+    "title": "nexora",
+    "group": "systems",
+    "stack": [
+      "Rust",
+      "systemd",
+      "cgroup v2",
+      "GNOME Shell"
+    ],
+    "summary": "Memory guard that keeps Linux responsive when RAM runs out: freezes the heaviest app you aren't using with the cgroup v2 freezer instead of letting the laptop lock up. GNOME top-bar HUD, signed self-update.",
+    "facts": [
+      "~0.3 MB RAM",
+      "v1.1.0 · 2 releases"
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/Kumarsujay03/nexora"
+      },
+      {
+        "label": "Release v1.1.0",
+        "href": "https://github.com/Kumarsujay03/nexora/releases/tag/v1.1.0"
+      }
+    ],
+    "image": "nexora.png"
   },
   {
     "id": "pairdesk",
